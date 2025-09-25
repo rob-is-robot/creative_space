@@ -1,0 +1,15 @@
+parameters:
+track_name: creative_space
+github_org_name: robots
+python_version: '3.x'
+
+containers:
+
+  -container:
+    name: hardned_python
+    platforms:
+      name: "python"
+      BASE_IMAGE: "ubuntu"
+      BASE_IMAGE_TAG: "latest"
+      PYTHON_VERSION: ${{ python_version }}
+      functional_test: true

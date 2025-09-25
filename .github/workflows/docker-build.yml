@@ -1,0 +1,35 @@
+name: Docker Build and Push
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+    read-params:
+        runs-on: unbuntu-20.04
+        outputs:
+            matrix: ${{ steps.set-matrix.outputs.matrix }}
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v3
+
+            - name: Generate-matrix
+              id: generate-matrix
+              run: |
+                chmod +x .github/generate-matrix.sh
+                .github/generate-matrix.sh
+
+            - name: verify matrix
+              run: cat matrix.json
+
+            - name: upload matrix file
+              uses: actions/upload-artifact@v4
+              with:
+                  name: matrix_output_${{ github.run_id }}
+                  path: matrix_output.json
+
+
